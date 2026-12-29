@@ -15,7 +15,7 @@ This portfolio project demonstrates an end-to-end **Real-World Evidence (RWE) & 
 ## Key Results (Synthetic Ground Truth Recovery)
 | Method | Estimated HbA1c Change (pp) | 95% CI | Bias vs. True Effect (-1.20 pp) |
 | :--- | :---: | :---: | :---: |
-| Naive Unadjusted Comparison | -1.22 (-1.25, -1.19 | — | Biased by baseline severity |
+| Naive Unadjusted Comparison | -1.22 (-1.25, -1.19) | — | Biased by baseline severity |
 | **PSM (1:1) + DiD (Primary)** | -1.2 (-1.24, -1.63) | — | ~0.00 (Unbiased recovery) |
 | IPTW + DiD (Sensitivity) | -2373.3 (-2427.3,  -2319.2) | — | Consistent with primary |
 
