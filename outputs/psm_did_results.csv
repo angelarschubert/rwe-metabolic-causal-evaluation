@@ -1,0 +1,5 @@
+method,outcome,estimate,ci_low,ci_high,true_att,bias
+Naive Unadjusted,HbA1c (pp),-1.218,-1.248,-1.188,-1.2,-0.018
+PSM (1:1) + DiD,HbA1c (pp),-1.199,-1.235,-1.163,-1.2,0.001
+Naive Unadjusted,Annual Cost ($),-2373.262,-2427.344,-2319.18,-2400,26.738
+PSM (1:1) + DiD,Annual Cost ($),-2385.476,-2450.67,-2320.282,-2400,14.524

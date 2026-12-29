@@ -1,0 +1,4 @@
+scenario,uptake_rate,gross_savings_per_enrollee,program_cost_per_enrollee,enrolled_members,net_savings_per_enrollee,total_program_spend,total_gross_savings,net_plan_impact,roi_pct,net_pmpm_impact
+Conservative,0.15,2385,1200,1200,1185,1440000,2862000,1422000,98.8,-1.19
+Base Case,0.3,2385,1200,2400,1185,2880000,5724000,2844000,98.8,-2.37
+Optimistic,0.45,2385,1200,3600,1185,4320000,8586000,4266000,98.8,-3.56
