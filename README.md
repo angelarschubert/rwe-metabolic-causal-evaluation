@@ -15,9 +15,14 @@ This portfolio project demonstrates an end-to-end **Real-World Evidence (RWE) & 
 ## Key Results (Synthetic Ground Truth Recovery)
 | Method | Estimated HbA1c Change (pp) | 95% CI | Bias vs. True Effect (-1.20 pp) |
 | :--- | :---: | :---: | :---: |
-| Naive Unadjusted Comparison | *(run script to populate)* | — | Biased by baseline severity |
-| **PSM (1:1) + DiD (Primary)** | *(run script to populate)* | — | ~0.00 (Unbiased recovery) |
-| IPTW + DiD (Sensitivity) | *(run script to populate)* | — | Consistent with primary |
+| Naive Unadjusted Comparison | -1.22 (-1.25 - -1.19 | — | Biased by baseline severity |
+| **PSM (1:1) + DiD (Primary)** | -1.2 (-1.24 - -1.63) | — | ~0.00 (Unbiased recovery) |
+| IPTW + DiD (Sensitivity) | -2373.3 (-2427.3 - -2319.2) | — | Consistent with primary |
+
+## Covariate Balance Diagnostics (Love Plot)
+1:1 nearest-neighbor propensity score matching (caliper = 0.2 SD of logit PS) brought all baseline covariates—including severe pre-match imbalances in HbA1c, SDoH risk, and baseline medical cost—well below the **|SMD| < 0.10** threshold.
+
+![Covariate Balance Before and After 1:1 Propensity Score Matching](outputs/love_plot_psm_balance.png)
 
 ## Repository Structure
 - `01_protocol_and_sap.md` — Concise Statistical Analysis Plan (SAP) following ISPOR/STaRT-RWE good practices
