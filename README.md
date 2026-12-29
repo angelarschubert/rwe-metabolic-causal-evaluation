@@ -1,6 +1,6 @@
 # Comparative Effectiveness & Economic Impact of a Digital Metabolic Care Intervention (Synthetic Cohort, N = 15,000)
 
-> **Disclaimer:** This repository uses 100% synthetically generated data with a known ground-truth treatment effect. No real patient, protected health information (PHI), or employer data is included.
+> **Disclaimer:** This repository uses synthetically generated data with a known ground-truth treatment effect. No real patient, protected health information (PHI), or employer data is included.
 
 ## Executive Summary
 This portfolio project demonstrates an end-to-end **Real-World Evidence (RWE) & HEOR causal evaluation** of a digital metabolic/diabetes care intervention compared to usual care across a confounded observational cohort of 15,000 adults with Type 2 Diabetes (T2D).
@@ -15,17 +15,27 @@ This portfolio project demonstrates an end-to-end **Real-World Evidence (RWE) & 
 ### Clinical Endpoint: 12-Month HbA1c Change (pp) | True Effect = -1.20 pp
 | Method | Estimate | 95% CI | Bias vs. Truth |
 | :--- | :---: | :---: | :---: |
-| Naive Unadjusted Comparison | -1.22 | (-1.25, -1.19) | -0.02 |
-| **PSM (1:1) + DiD (Primary)** | -1.20 | (-1.24, -1.16)* | ~0.00 |
-| IPTW + DiD (Sensitivity) | *[paste from iptw_sensitivity_results.csv]* | *[paste CI]* | ~0.00 |
-
-*\*Verify upper bound in `outputs/psm_did_results.csv` before committing.*
+| Naive Unadjusted Comparison | -1.218 | (-1.248, -1.188) | -0.018 |
+| **PSM (1:1) + DiD (Primary)** | **-1.199** | **(-1.235, -1.163)** | **+0.001** |
+| IPTW (Stabilized) + DiD (Sensitivity) | -1.186 | (-1.218, -1.154) | +0.014 |
 
 ### Economic Endpoint: 12-Month Annual Medical Cost ($) | True Effect = -$2,400
 | Method | Estimate | 95% CI | Bias vs. Truth |
 | :--- | :---: | :---: | :---: |
-| **PSM (1:1) + DiD (Primary)** | -$2,373 | (-$2,427, -$2,319) | +$27 |
-| IPTW + DiD (Sensitivity) | *[paste from iptw_sensitivity_results.csv]* | *[paste CI]* | — |
+| Naive Unadjusted Comparison | -$2,373.26 | (-$2,427.34, -$2,319.18) | +$26.74 |
+| **PSM (1:1) + DiD (Primary)** | **-$2,385.48** | **(-$2,450.67, -$2,320.28)** | **+$14.52** |
+| IPTW (Stabilized) + DiD (Sensitivity) | -$2,411.38 | (-$2,470.74, -$2,352.02) | -$11.38 |
+
+## 1-Year Payer Budget Impact Summary (100,000-Member Plan)
+Assumptions: 8% eligible T2D prevalence (8,000 eligible members), $2,385 gross annual medical savings per enrollee (from PSM + DiD), $1,200 annual program fee per enrollee ($1,185 net savings per enrollee).
+
+| Scenario | Uptake Rate | Enrolled Members | Total Program Spend | Total Gross Savings | Net Plan Impact | ROI (%) | Net PMPM Impact |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Conservative | 15% | 1,200 | $1,440,000 | $2,862,000 | $1,422,000 | 98.8% | -$1.19 |
+| **Base Case** | **30%** | **2,400** | **$2,880,000** | **$5,724,000** | **$2,844,000** | **98.8%** | **-$2.37** |
+| Optimistic | 45% | 3,600 | $4,320,000 | $8,586,000 | $4,266,000 | 98.8% | -$3.56 |
+
+*Negative PMPM indicates net cost savings to the payer.*
 
 ## Covariate Balance Diagnostics (Love Plot)
 1:1 nearest-neighbor propensity score matching (caliper = 0.2 SD of logit PS) brought all baseline covariates—including severe pre-match imbalances in HbA1c, SDoH risk, and baseline medical cost—well below the **|SMD| < 0.10** threshold.
@@ -38,6 +48,7 @@ This portfolio project demonstrates an end-to-end **Real-World Evidence (RWE) & 
 - `03_psm_and_did_analysis.R` — Propensity score matching, covariate balance diagnostics, Love plot, and DiD estimation
 - `04_sensitivity_analyses.R` — Stabilized IPTW robustness check across the full cohort
 - `05_budget_impact_summary.R` — 1-year PMPM payer budget impact model
+- `outputs/` — Generated Love plot and CSV summary tables
 
 ## How to Reproduce
 ```r
